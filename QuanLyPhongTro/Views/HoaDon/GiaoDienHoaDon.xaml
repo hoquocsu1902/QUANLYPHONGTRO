@@ -1,0 +1,176 @@
+<UserControl x:Class="QuanLyPhongTro.Views.HoaDon.GiaoDienHoaDon"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:models="clr-namespace:QuanLyPhongTro.Models">
+
+    <UserControl.Resources>
+        <ResourceDictionary Source="/Resources/Styles.xaml"/>
+    </UserControl.Resources>
+
+    <DockPanel Background="{StaticResource SurfaceBrush}">
+
+        <!-- ========== TOOLBAR ========== -->
+        <Border DockPanel.Dock="Top" Background="White" Padding="12,8"
+                BorderBrush="{StaticResource BorderBrush2}" BorderThickness="0,0,0,1">
+            <WrapPanel>
+
+                <!-- Bộ lọc tháng/năm -->
+                <TextBlock Text="Tháng:" VerticalAlignment="Center" Margin="0,0,4,0" FontSize="13"/>
+                <ComboBox Width="60" ItemsSource="{Binding DanhSachThang}"
+                          SelectedItem="{Binding ThangLoc}"
+                          Style="{StaticResource CmbBox}" Margin="0,0,10,0"/>
+
+                <TextBlock Text="Năm:" VerticalAlignment="Center" Margin="0,0,4,0" FontSize="13"/>
+                <ComboBox Width="80" ItemsSource="{Binding DanhSachNam}"
+                          SelectedItem="{Binding NamLoc}"
+                          Style="{StaticResource CmbBox}" Margin="0,0,14,0"/>
+
+                <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" Margin="0,0,8,0"/>
+
+                <!-- Tạo hóa đơn -->
+                <Button Command="{Binding LenhThemHoaDon}" Style="{StaticResource BtnPrimary}"
+                        Margin="0,0,4,0" ToolTip="Thêm hóa đơn mới">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="＋" Margin="0,0,4,0"/>
+                        <TextBlock Text="Thêm"/>
+                    </StackPanel>
+                </Button>
+
+                <Button Command="{Binding LenhTaoHangLoat}" Content="⚡ Tạo hàng loạt"
+                        Style="{StaticResource BtnSecondary}" Margin="0,0,8,0"
+                        ToolTip="Tự động tạo hóa đơn cho tất cả phòng đang thuê"/>
+
+                <Separator Margin="0,0,8,0"/>
+
+                <Button Command="{Binding LenhSuaHoaDon}"  Content="✏ Sửa"
+                        Style="{StaticResource BtnSecondary}" Margin="0,0,4,0"/>
+                <Button Command="{Binding LenhXoaHoaDon}"  Content="🗑 Xóa"
+                        Style="{StaticResource BtnDanger}"   Margin="0,0,8,0"/>
+
+                <Separator Margin="0,0,8,0"/>
+
+                <Button Command="{Binding LenhGhiNhanThu}" Content="💰 Thu tiền"
+                        Style="{StaticResource BtnSuccess}"  Margin="0,0,4,0"
+                        ToolTip="Ghi nhận thanh toán hóa đơn"/>
+                <Button Command="{Binding LenhInHoaDon}"   Content="🖨 PDF"
+                        Style="{StaticResource BtnSecondary}" Margin="0,0,4,0"/>
+                <Button Command="{Binding LenhXuatExcel}"  Content="📊 Excel"
+                        Style="{StaticResource BtnSecondary}" Margin="0,0,8,0"/>
+
+                <Separator Margin="0,0,8,0"/>
+                <Button Command="{Binding LenhTaiLaiDuLieu}" Content="↻ Làm mới"
+                        Style="{StaticResource BtnSecondary}"/>
+            </WrapPanel>
+        </Border>
+
+        <!-- ========== STATUS BAR ========== -->
+        <Border DockPanel.Dock="Bottom" Background="White" Padding="16,6"
+                BorderBrush="{StaticResource BorderBrush2}" BorderThickness="0,1,0,0">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Left" FontSize="12">
+                    <Run Text="Tổng: "/>
+                    <Run Text="{Binding TongSoHoaDon}" FontWeight="Bold"/>
+                    <Run Text=" hóa đơn  |  Doanh thu: "/>
+                    <Run Text="{Binding TongDoanhThu, StringFormat={}{0:#,##0} đ}"
+                         FontWeight="Bold" Foreground="DarkGreen"/>
+                </TextBlock>
+                <TextBlock DockPanel.Dock="Right" Text="{Binding ThongBaoTrangThai}"
+                           Foreground="{StaticResource TextSecondBrush}" FontSize="12"
+                           HorizontalAlignment="Right"/>
+            </DockPanel>
+        </Border>
+
+        <!-- ========== DATAGRID ========== -->
+        <Grid>
+            <DataGrid ItemsSource="{Binding DanhSachHoaDonView}"
+                      SelectedItem="{Binding HoaDonDuocChon}"
+                      Style="{StaticResource DGrid}"
+                      ColumnHeaderStyle="{StaticResource DGridColHeader}"
+                      Margin="8,8,8,0">
+
+                <!-- Context Menu -->
+                <DataGrid.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem Header="✏ Sửa hóa đơn"  Command="{Binding LenhSuaHoaDon}"/>
+                        <MenuItem Header="💰 Thu tiền"     Command="{Binding LenhGhiNhanThu}"/>
+                        <MenuItem Header="🖨 In PDF"       Command="{Binding LenhInHoaDon}"/>
+                        <Separator/>
+                        <MenuItem Header="🗑 Xóa"          Command="{Binding LenhXoaHoaDon}"
+                                  Foreground="Red"/>
+                    </ContextMenu>
+                </DataGrid.ContextMenu>
+
+                <!-- Màu dòng theo TrangThaiThanhToan — Chương 4 (4.4.3 DataTrigger) -->
+                <DataGrid.RowStyle>
+                    <Style TargetType="DataGridRow">
+                        <Setter Property="Background" Value="#FFFDE7"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding TrangThaiThanhToan}"
+                                         Value="{x:Static models:TrangThaiThanhToan.DaThanhToan}">
+                                <Setter Property="Background" Value="#E8F5E9"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding TrangThaiThanhToan}"
+                                         Value="{x:Static models:TrangThaiThanhToan.QuaHan}">
+                                <Setter Property="Background" Value="#FFEBEE"/>
+                            </DataTrigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="Background" Value="#BBDEFB"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </DataGrid.RowStyle>
+
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Phòng"
+                                        Binding="{Binding Phong.TenPhong}"      Width="100"/>
+                    <DataGridTextColumn Header="Tháng"
+                                        Binding="{Binding Thang}"               Width="60"/>
+                    <DataGridTextColumn Header="Năm"
+                                        Binding="{Binding Nam}"                 Width="65"/>
+                    <DataGridTextColumn Header="Tiền phòng"
+                                        Binding="{Binding TienPhong, StringFormat={}{0:#,##0} đ}"  Width="120"/>
+                    <DataGridTextColumn Header="Điện (kWh)"
+                                        Binding="{Binding SoDienDung}"          Width="85"/>
+                    <DataGridTextColumn Header="Tiền điện"
+                                        Binding="{Binding TienDien, StringFormat={}{0:#,##0} đ}"   Width="110"/>
+                    <DataGridTextColumn Header="Nước (m³)"
+                                        Binding="{Binding SoNuocDung}"          Width="85"/>
+                    <DataGridTextColumn Header="Tiền nước"
+                                        Binding="{Binding TienNuoc, StringFormat={}{0:#,##0} đ}"   Width="110"/>
+                    <DataGridTextColumn Header="Tổng tiền"
+                                        Binding="{Binding TongTien, StringFormat={}{0:#,##0} đ}"   Width="130"/>
+
+                    <!-- Badge trạng thái với màu động -->
+                    <DataGridTemplateColumn Header="Trạng thái" Width="130">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Border CornerRadius="10" Padding="8,3"
+                                        HorizontalAlignment="Center"
+                                        Background="{Binding TrangThaiThanhToan,
+                                                     Converter={StaticResource TrangThaiTTColor}}">
+                                    <TextBlock Text="{Binding TenTrangThai}" FontSize="11"
+                                               FontWeight="SemiBold"/>
+                                </Border>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTextColumn Header="Ngày tạo"
+                                        Binding="{Binding NgayTao, StringFormat=dd/MM/yyyy}"      Width="95"/>
+                    <DataGridTextColumn Header="Ngày thu"
+                                        Binding="{Binding NgayThanhToan, StringFormat=dd/MM/yyyy}" Width="95"/>
+                    <DataGridTextColumn Header="Ghi chú"
+                                        Binding="{Binding GhiChu}"                                Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <!-- Loading overlay -->
+            <Border Background="#88FFFFFF"
+                    Visibility="{Binding DangTai, Converter={StaticResource BoolToVisibility}}">
+                <TextBlock Text="Đang tải..." HorizontalAlignment="Center"
+                           VerticalAlignment="Center" FontSize="16"
+                           Foreground="{StaticResource PrimaryBrush}"/>
+            </Border>
+        </Grid>
+    </DockPanel>
+</UserControl>

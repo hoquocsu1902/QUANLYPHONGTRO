@@ -1,0 +1,90 @@
+<Window x:Class="QuanLyPhongTro.Views.Phong.HopThoaiThemSuaPhong"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{Binding TieuDe}" Height="480" Width="480"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+    <Window.Resources>
+        <ResourceDictionary Source="/Resources/Styles.xaml"/>
+    </Window.Resources>
+    <DockPanel Margin="24">
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal"
+                    HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Content="Hủy"   Command="{Binding LenhHuy}"
+                    Style="{StaticResource BtnSecondary}" Width="90" Margin="0,0,8,0"/>
+            <Button Content="💾 Lưu" Command="{Binding LenhLuu}"
+                    Style="{StaticResource BtnPrimary}"  Width="90"/>
+        </StackPanel>
+
+        <ScrollViewer DockPanel.Dock="Top" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition/><RowDefinition/><RowDefinition/>
+                        <RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Tên phòng -->
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Tên phòng *" Style="{StaticResource Lbl}"/>
+                    <TextBox   Grid.Row="1" Grid.Column="0" Margin="0,0,8,12"
+                               Text="{Binding Phong.TenPhong, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                               Style="{StaticResource TxtBox}"/>
+
+                    <!-- Số phòng -->
+                    <TextBlock Grid.Row="0" Grid.Column="1" Text="Số phòng *" Style="{StaticResource Lbl}"/>
+                    <TextBox   Grid.Row="1" Grid.Column="1" Margin="0,0,0,12"
+                               Text="{Binding Phong.SoPhong, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                               Style="{StaticResource TxtBox}"/>
+
+                    <!-- Tầng -->
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Tầng" Style="{StaticResource Lbl}"/>
+                    <TextBox   Grid.Row="3" Grid.Column="0" Margin="0,0,8,12"
+                               Text="{Binding Phong.Tang, UpdateSourceTrigger=PropertyChanged}"
+                               Style="{StaticResource TxtBox}"/>
+
+                    <!-- Diện tích -->
+                    <TextBlock Grid.Row="2" Grid.Column="1" Text="Diện tích (m²) *" Style="{StaticResource Lbl}"/>
+                    <TextBox   Grid.Row="3" Grid.Column="1" Margin="0,0,0,12"
+                               Text="{Binding Phong.DienTich, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                               Style="{StaticResource TxtBox}"/>
+
+                    <!-- Loại phòng -->
+                    <TextBlock Grid.Row="4" Grid.Column="0" Text="Loại phòng" Style="{StaticResource Lbl}"/>
+                    <ComboBox  Grid.Row="5" Grid.Column="0" Margin="0,0,8,12"
+                               ItemsSource="{Binding DanhSachLoai}"
+                               SelectedItem="{Binding Phong.LoaiPhong}"
+                               Style="{StaticResource CmbBox}"/>
+
+                    <!-- Số người tối đa -->
+                    <TextBlock Grid.Row="4" Grid.Column="1" Text="Số người tối đa" Style="{StaticResource Lbl}"/>
+                    <TextBox   Grid.Row="5" Grid.Column="1" Margin="0,0,0,12"
+                               Text="{Binding Phong.SoNguoiToiDa, UpdateSourceTrigger=PropertyChanged}"
+                               Style="{StaticResource TxtBox}"/>
+
+                    <!-- Giá thuê -->
+                    <TextBlock Grid.Row="6" Grid.Column="0" Text="Giá thuê (đ/tháng) *" Style="{StaticResource Lbl}"/>
+                    <TextBox   Grid.Row="6" Grid.Column="0" Margin="0,4,8,12"
+                               Text="{Binding Phong.GiaThue, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                               Style="{StaticResource TxtBox}"/>
+
+                    <!-- Trạng thái -->
+                    <TextBlock Grid.Row="6" Grid.Column="1" Text="Trạng thái" Style="{StaticResource Lbl}"/>
+                    <ComboBox  Grid.Row="6" Grid.Column="1" Margin="0,4,0,12"
+                               ItemsSource="{Binding DanhSachTrangThai}"
+                               SelectedItem="{Binding Phong.TrangThai}"
+                               Style="{StaticResource CmbBox}"/>
+                </Grid>
+
+                <!-- Mô tả -->
+                <TextBlock Text="Mô tả" Style="{StaticResource Lbl}"/>
+                <TextBox Text="{Binding Phong.MoTa, UpdateSourceTrigger=PropertyChanged}"
+                         Style="{StaticResource TxtBox}"
+                         Height="70" TextWrapping="Wrap" AcceptsReturn="True"
+                         VerticalScrollBarVisibility="Auto"/>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

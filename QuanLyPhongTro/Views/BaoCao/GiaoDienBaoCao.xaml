@@ -1,0 +1,171 @@
+<UserControl x:Class="QuanLyPhongTro.Views.BaoCao.GiaoDienBaoCao"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:bao="clr-namespace:QuanLyPhongTro.Views.BaoCao">
+    <UserControl.Resources>
+        <ResourceDictionary Source="/Resources/Styles.xaml"/>
+    </UserControl.Resources>
+    <DockPanel Background="{StaticResource SurfaceBrush}">
+
+        <!-- Toolbar -->
+        <Border DockPanel.Dock="Top" Background="White" Padding="16,10"
+                BorderBrush="{StaticResource BorderBrush2}" BorderThickness="0,0,0,1">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Left" Text="📊 Báo cáo &amp; Thống kê"
+                           FontSize="18" FontWeight="Bold" VerticalAlignment="Center"/>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right">
+                    <TextBlock Text="Năm: " VerticalAlignment="Center" Margin="0,0,4,0" FontSize="13"/>
+                    <ComboBox ItemsSource="{Binding DanhSachNam}" SelectedItem="{Binding NamBaoCao}"
+                              Style="{StaticResource CmbBox}" Width="80" Margin="0,0,8,0"/>
+                    <Button Content="🖨 Xuất PDF"    Command="{Binding LenhXuatBaoCaoPDF}"
+                            Style="{StaticResource BtnSecondary}" Margin="0,0,6,0"/>
+                    <Button Content="📊 Xuất Excel"  Command="{Binding LenhXuatExcel}"
+                            Style="{StaticResource BtnSuccess}"   Margin="0,0,6,0"/>
+                    <Button Content="↻ Làm mới"      Command="{Binding LenhTaiLai}"
+                            Style="{StaticResource BtnSecondary}"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Status -->
+        <Border DockPanel.Dock="Bottom" Background="White" Padding="16,6"
+                BorderBrush="{StaticResource BorderBrush2}" BorderThickness="0,1,0,0">
+            <TextBlock Text="{Binding ThongBao}" Foreground="{StaticResource TextSecondBrush}" FontSize="12"/>
+        </Border>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="16">
+            <StackPanel>
+
+                <!-- DASHBOARD CARDS -->
+                <UniformGrid Rows="1" Columns="4" Margin="0,0,0,16">
+                    <Border Style="{StaticResource Card}" Margin="0,0,8,0">
+                        <StackPanel>
+                            <TextBlock Text="💰 Đã thu trong năm" Foreground="{StaticResource TextSecondBrush}" FontSize="11"/>
+                            <TextBlock Text="{Binding TongDoanhThuNam, Converter={StaticResource TienVND}}"
+                                       FontSize="17" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}"
+                                       Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}" Margin="4,0">
+                        <StackPanel>
+                            <TextBlock Text="⚠️ Chưa thu" Foreground="{StaticResource TextSecondBrush}" FontSize="11"/>
+                            <TextBlock Text="{Binding TongChuaThuNam, Converter={StaticResource TienVND}}"
+                                       FontSize="17" FontWeight="Bold" Foreground="{StaticResource DangerBrush}"
+                                       Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}" Margin="4,0">
+                        <StackPanel>
+                            <TextBlock Text="🧾 Tổng hóa đơn" Foreground="{StaticResource TextSecondBrush}" FontSize="11"/>
+                            <TextBlock Text="{Binding TongSoHoaDon}" FontSize="28" FontWeight="Bold"
+                                       Foreground="{StaticResource AccentBrush}" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}" Margin="8,0,0,0">
+                        <StackPanel>
+                            <TextBlock Text="⚠️ Nợ đọng" Foreground="{StaticResource TextSecondBrush}" FontSize="11"/>
+                            <TextBlock Text="{Binding SoHoaDonNoDong}" FontSize="28" FontWeight="Bold"
+                                       Foreground="{StaticResource DangerBrush}" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </UniformGrid>
+
+                <!-- BIỂU ĐỒ DOANH THU — WPF native bar chart -->
+                <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                    <StackPanel>
+                        <TextBlock Text="📊 Doanh thu theo tháng" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,12"/>
+                        <ItemsControl ItemsSource="{Binding DanhSachDoanhThu}" Height="180"
+                                      x:Name="BieuDo">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Rows="1"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="2,0">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="*"/>
+                                            <RowDefinition Height="22"/>
+                                            <RowDefinition Height="18"/>
+                                        </Grid.RowDefinitions>
+                                        <!-- Background track -->
+                                        <Border Grid.Row="0" Background="#E3F2FD" VerticalAlignment="Stretch"
+                                                CornerRadius="3" Opacity="0.5"/>
+                                        <!-- Bar (height set in code-behind via Loaded) -->
+                                        <Border Grid.Row="0" VerticalAlignment="Bottom"
+                                                Background="{StaticResource PrimaryBrush}"
+                                                CornerRadius="3,3,0,0" MinHeight="4"
+                                                Tag="{Binding DoanhThu}"
+                                                ToolTip="{Binding DoanhThu, StringFormat='{}{0:#,##0} đ'}"
+                                                x:Name="BarItem"/>
+                                        <TextBlock Grid.Row="1" Text="{Binding NhanThang}"
+                                                   HorizontalAlignment="Center" FontSize="11"
+                                                   Foreground="{StaticResource TextSecondBrush}"
+                                                   VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Row="2" HorizontalAlignment="Center" FontSize="10"
+                                                   Foreground="{StaticResource PrimaryBrush}"
+                                                   Text="{Binding SoHoaDon, StringFormat='{}{0}HĐ'}"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <!-- TỶ LỆ PHÒNG + NỢ ĐỌNG -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="200"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="🏠 Tình trạng phòng" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,12"/>
+                            <ItemsControl ItemsSource="{Binding DanhSachTyLePhong}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Margin="0,0,0,10">
+                                            <DockPanel Margin="0,0,0,4">
+                                                <TextBlock Text="{Binding TenTrangThai}" FontSize="12" DockPanel.Dock="Left"/>
+                                                <TextBlock Text="{Binding SoLuong}" FontSize="12" FontWeight="Bold"
+                                                           HorizontalAlignment="Right"/>
+                                            </DockPanel>
+                                            <Border Height="8" Background="#E0E0E0" CornerRadius="4">
+                                                <Border HorizontalAlignment="Left" Height="8" CornerRadius="4"
+                                                        Background="{Binding MauSacBrush}"
+                                                        Tag="{Binding SoLuong}">
+                                                </Border>
+                                            </Border>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="2" Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="⚠️ Danh sách nợ đọng" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,12"/>
+                            <DataGrid ItemsSource="{Binding DanhSachNoDong}"
+                                      Style="{StaticResource DGrid}"
+                                      ColumnHeaderStyle="{StaticResource DGridColHeader}"
+                                      MaxHeight="220">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Phòng"      Binding="{Binding TenPhong}"    Width="90"/>
+                                    <DataGridTextColumn Header="Khách thuê" Binding="{Binding HoTenKhach}"  Width="*"/>
+                                    <DataGridTextColumn Header="Số tiền nợ" Binding="{Binding TongTien, Converter={StaticResource TienVND}}" Width="120"/>
+                                    <DataGridTextColumn Header="Quá hạn"    Binding="{Binding SoNgayQuaHan, StringFormat='{}{0} ngày'}" Width="85"/>
+                                    <DataGridTextColumn Header="SĐT"        Binding="{Binding SoDienThoai}"  Width="110"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

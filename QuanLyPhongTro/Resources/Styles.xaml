@@ -1,0 +1,159 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:conv="clr-namespace:QuanLyPhongTro.Helpers.ChuyenDoi">
+
+    <!-- ============ CONVERTERS ============ -->
+    <conv:BoolToVisibilityConverter        x:Key="BoolToVisibility"/>
+    <conv:InverseBoolToVisibilityConverter x:Key="InvBoolToVisibility"/>
+    <conv:NullToVisibilityConverter        x:Key="NullToVisibility"/>
+    <conv:InverseBoolConverter             x:Key="InverseBool"/>
+    <conv:NullToBoolConverter              x:Key="NullToBool"/>
+    <conv:DecimalToTienVNDConverter        x:Key="TienVND"/>
+    <conv:TrangThaiPhongToColorConverter   x:Key="TrangThaiPhongColor"/>
+    <conv:TrangThaiPhongToTextConverter    x:Key="TrangThaiPhongText"/>
+    <conv:TrangThaiThanhToanToColorConverter x:Key="TrangThaiTTColor"/>
+    <conv:TrangThaiHopDongToColorConverter x:Key="TrangThaiHDColor"/>
+
+    <!-- ============ COLORS ============ -->
+    <SolidColorBrush x:Key="PrimaryBrush"     Color="#1976D2"/>
+    <SolidColorBrush x:Key="PrimaryDarkBrush" Color="#1565C0"/>
+    <SolidColorBrush x:Key="AccentBrush"      Color="#FF6F00"/>
+    <SolidColorBrush x:Key="DangerBrush"      Color="#D32F2F"/>
+    <SolidColorBrush x:Key="SuccessBrush"     Color="#388E3C"/>
+    <SolidColorBrush x:Key="SurfaceBrush"     Color="#F5F5F5"/>
+    <SolidColorBrush x:Key="BorderBrush2"     Color="#E0E0E0"/>
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#212121"/>
+    <SolidColorBrush x:Key="TextSecondBrush"  Color="#757575"/>
+    <SolidColorBrush x:Key="SidebarBrush"     Color="#263238"/>
+
+    <!-- ============ BUTTON STYLES ============ -->
+    <Style x:Key="BtnBase" TargetType="Button">
+        <Setter Property="Padding"              Value="12,6"/>
+        <Setter Property="Cursor"               Value="Hand"/>
+        <Setter Property="BorderThickness"      Value="0"/>
+        <Setter Property="FontSize"             Value="13"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="bd" Background="{TemplateBinding Background}"
+                            CornerRadius="4" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="bd" Property="Opacity" Value="0.85"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="bd" Property="Opacity" Value="0.7"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="bd" Property="Opacity" Value="0.4"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="BtnPrimary" TargetType="Button" BasedOn="{StaticResource BtnBase}">
+        <Setter Property="Background"   Value="{StaticResource PrimaryBrush}"/>
+        <Setter Property="Foreground"   Value="White"/>
+        <Setter Property="FontWeight"   Value="Medium"/>
+    </Style>
+
+    <Style x:Key="BtnDanger" TargetType="Button" BasedOn="{StaticResource BtnBase}">
+        <Setter Property="Background" Value="{StaticResource DangerBrush}"/>
+        <Setter Property="Foreground" Value="White"/>
+    </Style>
+
+    <Style x:Key="BtnSuccess" TargetType="Button" BasedOn="{StaticResource BtnBase}">
+        <Setter Property="Background" Value="{StaticResource SuccessBrush}"/>
+        <Setter Property="Foreground" Value="White"/>
+    </Style>
+
+    <Style x:Key="BtnSecondary" TargetType="Button" BasedOn="{StaticResource BtnBase}">
+        <Setter Property="Background" Value="#EEEEEE"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+    </Style>
+
+    <!-- ============ TEXTBOX ============ -->
+    <Style x:Key="TxtBox" TargetType="TextBox">
+        <Setter Property="Padding"          Value="8,5"/>
+        <Setter Property="FontSize"         Value="13"/>
+        <Setter Property="BorderBrush"      Value="{StaticResource BorderBrush2}"/>
+        <Setter Property="BorderThickness"  Value="1"/>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="BorderBrush" Value="{StaticResource PrimaryBrush}"/>
+            </Trigger>
+            <Trigger Property="IsFocused" Value="True">
+                <Setter Property="BorderBrush" Value="{StaticResource PrimaryBrush}"/>
+            </Trigger>
+            <Trigger Property="Validation.HasError" Value="True">
+                <Setter Property="BorderBrush" Value="{StaticResource DangerBrush}"/>
+                <Setter Property="ToolTip"
+                        Value="{Binding RelativeSource={x:Static RelativeSource.Self},
+                               Path=(Validation.Errors)[0].ErrorContent}"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- ============ COMBOBOX ============ -->
+    <Style x:Key="CmbBox" TargetType="ComboBox">
+        <Setter Property="Padding"         Value="6,4"/>
+        <Setter Property="FontSize"        Value="13"/>
+        <Setter Property="BorderBrush"     Value="{StaticResource BorderBrush2}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+
+    <!-- ============ DATAGRID ============ -->
+    <Style x:Key="DGrid" TargetType="DataGrid">
+        <Setter Property="AutoGenerateColumns"      Value="False"/>
+        <Setter Property="CanUserAddRows"           Value="False"/>
+        <Setter Property="CanUserDeleteRows"        Value="False"/>
+        <Setter Property="IsReadOnly"               Value="True"/>
+        <Setter Property="SelectionMode"            Value="Single"/>
+        <Setter Property="GridLinesVisibility"      Value="Horizontal"/>
+        <Setter Property="HorizontalGridLinesBrush" Value="{StaticResource BorderBrush2}"/>
+        <Setter Property="RowBackground"            Value="White"/>
+        <Setter Property="AlternatingRowBackground" Value="#FAFAFA"/>
+        <Setter Property="BorderBrush"              Value="{StaticResource BorderBrush2}"/>
+        <Setter Property="BorderThickness"          Value="1"/>
+        <Setter Property="FontSize"                 Value="13"/>
+    </Style>
+
+    <Style x:Key="DGridColHeader" TargetType="DataGridColumnHeader">
+        <Setter Property="Background"  Value="#ECEFF1"/>
+        <Setter Property="Foreground"  Value="{StaticResource TextPrimaryBrush}"/>
+        <Setter Property="FontWeight"  Value="SemiBold"/>
+        <Setter Property="Padding"     Value="8,6"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush2}"/>
+    </Style>
+
+    <!-- ============ LABEL ============ -->
+    <Style x:Key="Lbl" TargetType="TextBlock">
+        <Setter Property="FontSize"    Value="13"/>
+        <Setter Property="Foreground"  Value="{StaticResource TextSecondBrush}"/>
+        <Setter Property="Margin"      Value="0,0,0,4"/>
+    </Style>
+
+    <!-- Card bao quanh form -->
+    <Style x:Key="Card" TargetType="Border">
+        <Setter Property="Background"     Value="White"/>
+        <Setter Property="CornerRadius"   Value="8"/>
+        <Setter Property="Padding"        Value="16"/>
+        <Setter Property="Effect">
+            <Setter.Value>
+                <DropShadowEffect BlurRadius="8" ShadowDepth="1" Opacity="0.1" Color="Black"/>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Badge trạng thái -->
+    <Style x:Key="BadgeBase" TargetType="Border">
+        <Setter Property="CornerRadius"     Value="12"/>
+        <Setter Property="Padding"          Value="8,3"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+    </Style>
+
+</ResourceDictionary>

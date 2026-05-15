@@ -1,0 +1,34 @@
+<Window x:Class="QuanLyPhongTro.Views.CaiDat.HopThoaiNguoiDung"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:models="clr-namespace:QuanLyPhongTro.Models"
+        Title="Thêm tài khoản" Height="360" Width="400"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+    <Window.Resources><ResourceDictionary Source="/Resources/Styles.xaml"/></Window.Resources>
+    <DockPanel Margin="24">
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Content="Hủy"    Click="BtnHuy_Click"  Style="{StaticResource BtnSecondary}" Width="80" Margin="0,0,8,0"/>
+            <Button Content="💾 Lưu" Click="BtnLuu_Click"  Style="{StaticResource BtnPrimary}"   Width="80"/>
+        </StackPanel>
+        <StackPanel>
+            <TextBlock Text="Tên đăng nhập *" Style="{StaticResource Lbl}"/>
+            <TextBox x:Name="TxtTenDN" Style="{StaticResource TxtBox}" Margin="0,0,0,12"/>
+
+            <TextBlock Text="Mật khẩu *" Style="{StaticResource Lbl}"/>
+            <PasswordBox x:Name="PwdBox" Padding="8,5" Margin="0,0,0,12" FontSize="13"
+                         BorderBrush="{StaticResource BorderBrush2}" BorderThickness="1"/>
+
+            <TextBlock Text="Họ tên *" Style="{StaticResource Lbl}"/>
+            <TextBox x:Name="TxtHoTen" Style="{StaticResource TxtBox}" Margin="0,0,0,12"/>
+
+            <TextBlock Text="Vai trò" Style="{StaticResource Lbl}"/>
+            <ComboBox x:Name="CmbVaiTro" Style="{StaticResource CmbBox}" SelectedIndex="1" Margin="0,0,0,12">
+                <ComboBoxItem Content="Quản lý"/>
+                <ComboBoxItem Content="Nhân viên"/>
+            </ComboBox>
+
+            <TextBlock Text="Số điện thoại" Style="{StaticResource Lbl}"/>
+            <TextBox x:Name="TxtSdt" Style="{StaticResource TxtBox}"/>
+        </StackPanel>
+    </DockPanel>
+</Window>

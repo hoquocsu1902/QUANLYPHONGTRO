@@ -1,0 +1,35 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:vm="clr-namespace:QuanLyPhongTro.ViewModels"
+                    xmlns:phong="clr-namespace:QuanLyPhongTro.Views.Phong"
+                    xmlns:khach="clr-namespace:QuanLyPhongTro.Views.KhachThue"
+                    xmlns:hopDong="clr-namespace:QuanLyPhongTro.Views.HopDong"
+                    xmlns:hoaDon="clr-namespace:QuanLyPhongTro.Views.HoaDon"
+                    xmlns:baoCao="clr-namespace:QuanLyPhongTro.Views.BaoCao"
+                    xmlns:caiDat="clr-namespace:QuanLyPhongTro.Views.CaiDat">
+
+    <DataTemplate DataType="{x:Type vm:PhongViewModel}">
+        <phong:GiaoDienPhong/>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:KhachThueViewModel}">
+        <khach:GiaoDienKhachThue/>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:HopDongViewModel}">
+        <hopDong:GiaoDienHopDong/>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:HoaDonViewModel}">
+        <hoaDon:GiaoDienHoaDon/>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:BaoCaoViewModel}">
+        <baoCao:GiaoDienBaoCao/>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:CaiDatViewModel}">
+        <caiDat:GiaoDienCaiDat/>
+    </DataTemplate>
+
+</ResourceDictionary>

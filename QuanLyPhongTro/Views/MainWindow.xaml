@@ -1,0 +1,120 @@
+<Window x:Class="QuanLyPhongTro.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Quản Lý Phòng Trọ" Height="700" Width="1100"
+        MinHeight="600" MinWidth="920" WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Resources/Styles.xaml"/>
+                <ResourceDictionary Source="/Resources/DataTemplates.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <!-- NavBtn style -->
+            <Style x:Key="NavBtn" TargetType="Button">
+                <Setter Property="Background"                Value="Transparent"/>
+                <Setter Property="Foreground"                Value="#B0BEC5"/>
+                <Setter Property="BorderThickness"           Value="0"/>
+                <Setter Property="Padding"                   Value="14,10"/>
+                <Setter Property="Margin"                    Value="4,2"/>
+                <Setter Property="HorizontalContentAlignment" Value="Left"/>
+                <Setter Property="FontSize"                  Value="13"/>
+                <Setter Property="Cursor"                    Value="Hand"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="bd" Background="{TemplateBinding Background}"
+                                    CornerRadius="6" Padding="{TemplateBinding Padding}">
+                                <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="bd" Property="Background" Value="#37474F"/>
+                                    <Setter Property="Foreground" Value="White"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="bd" Property="Background" Value="#1976D2"/>
+                                    <Setter Property="Foreground" Value="White"/>
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter Property="Foreground" Value="#546E7A"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ===== SIDEBAR ===== -->
+        <Border Grid.Column="0" Background="#263238">
+            <DockPanel>
+                <!-- App Header -->
+                <Border DockPanel.Dock="Top" Background="#1A2632" Padding="16,20">
+                    <StackPanel>
+                        <TextBlock Text="🏠" FontSize="36" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Quản Lý Phòng Trọ" Foreground="White"
+                                   FontSize="13" FontWeight="Bold"
+                                   HorizontalAlignment="Center" TextWrapping="Wrap"
+                                   Margin="0,8,0,0" TextAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- User info -->
+                <Border DockPanel.Dock="Top" Background="#1E2D3A" Padding="14,10" Margin="0,0,0,4">
+                    <StackPanel>
+                        <TextBlock Text="{Binding TenHienThi}" Foreground="#90CAF9"
+                                   FontWeight="SemiBold" FontSize="13"
+                                   TextTrimming="CharacterEllipsis"/>
+                        <TextBlock Text="{Binding VaiTroHienThi}" Foreground="#78909C" FontSize="11"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Navigation -->
+                <StackPanel DockPanel.Dock="Top">
+                    <Button Content="🏠  Quản lý phòng"
+                            Command="{Binding LenhChuyenTrang}" CommandParameter="Phong"
+                            Style="{StaticResource NavBtn}"/>
+                    <Button Content="👤  Khách thuê"
+                            Command="{Binding LenhChuyenTrang}" CommandParameter="KhachThue"
+                            Style="{StaticResource NavBtn}"/>
+                    <Button Content="📄  Hợp đồng"
+                            Command="{Binding LenhChuyenTrang}" CommandParameter="HopDong"
+                            Style="{StaticResource NavBtn}"/>
+                    <Button Content="🧾  Hóa đơn"
+                            Command="{Binding LenhChuyenTrang}" CommandParameter="HoaDon"
+                            Style="{StaticResource NavBtn}"/>
+                    <Button Content="📊  Báo cáo"
+                            Command="{Binding LenhChuyenTrang}" CommandParameter="BaoCao"
+                            Style="{StaticResource NavBtn}"/>
+                    <Separator Background="#37474F" Margin="12,8"/>
+                    <Button Content="⚙️  Cài đặt"
+                            Command="{Binding LenhChuyenTrang}" CommandParameter="CaiDat"
+                            Style="{StaticResource NavBtn}"
+                            Visibility="{Binding LaQuanLy, Converter={StaticResource BoolToVisibility}}"/>
+                </StackPanel>
+
+                <!-- Bottom: clock + logout -->
+                <StackPanel DockPanel.Dock="Bottom" Margin="0,0,0,12">
+                    <TextBlock Text="{Binding GioHienTai}" Foreground="#546E7A"
+                               FontSize="11" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                    <Button Content="🚪  Đăng xuất"
+                            Command="{Binding LenhDangXuat}"
+                            Style="{StaticResource NavBtn}"
+                            Margin="4,0"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- ===== CONTENT ===== -->
+        <ContentControl Grid.Column="1"
+                        Content="{Binding TrangHienTai}"
+                        Background="#F5F5F5"/>
+    </Grid>
+</Window>

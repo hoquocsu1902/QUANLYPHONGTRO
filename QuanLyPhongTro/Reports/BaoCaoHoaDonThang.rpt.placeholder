@@ -1,0 +1,13 @@
+<!-- 
+    PLACEHOLDER - TV3 cần tạo file Crystal Report thực tế (.rpt) bằng Visual Studio
+    File này chỉ là placeholder văn bản, không phải file .rpt thật.
+    
+    TV3 CẦN LÀM:
+    1. Cài Crystal Reports for Visual Studio
+    2. Thêm New Item → Crystal Report → BaoCaoHoaDonThang.rpt
+    3. Kết nối data source từ HoaDon + HopDong + KhachThue + Phong
+    4. Thiết kế layout: tiêu đề, chi tiết hóa đơn từng phòng, tổng cộng
+    5. Xem hướng dẫn chi tiết trong file HUONG_DAN_CRYSTAL_REPORT.md
+
+    Tham khảo HUONG_DAN_CRYSTAL_REPORT.md để biết cách setup.
+-->

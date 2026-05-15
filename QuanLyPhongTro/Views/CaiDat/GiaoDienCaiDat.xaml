@@ -1,0 +1,86 @@
+<UserControl x:Class="QuanLyPhongTro.Views.CaiDat.GiaoDienCaiDat"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources><ResourceDictionary Source="/Resources/Styles.xaml"/></UserControl.Resources>
+    <DockPanel Background="{StaticResource SurfaceBrush}">
+        <Border DockPanel.Dock="Top" Background="White" Padding="16,10"
+                BorderBrush="{StaticResource BorderBrush2}" BorderThickness="0,0,0,1">
+            <TextBlock Text="⚙️ Cài đặt hệ thống" FontSize="18" FontWeight="Bold"/>
+        </Border>
+
+        <ScrollViewer Padding="16">
+            <StackPanel>
+                <TabControl>
+                    <!-- Tab 1: Thông tin nhà trọ -->
+                    <TabItem Header="🏠 Thông tin nhà trọ">
+                        <Border Style="{StaticResource Card}" Margin="8">
+                            <StackPanel MaxWidth="500">
+                                <TextBlock Text="Tên nhà trọ" Style="{StaticResource Lbl}"/>
+                                <TextBox Text="{Binding CaiDat.TenNhaTro, UpdateSourceTrigger=PropertyChanged}"
+                                         Style="{StaticResource TxtBox}" Margin="0,0,0,12"/>
+
+                                <TextBlock Text="Địa chỉ" Style="{StaticResource Lbl}"/>
+                                <TextBox Text="{Binding CaiDat.DiaChiNhaTro, UpdateSourceTrigger=PropertyChanged}"
+                                         Style="{StaticResource TxtBox}" Margin="0,0,0,12"/>
+
+                                <TextBlock Text="SĐT chủ nhà" Style="{StaticResource Lbl}"/>
+                                <TextBox Text="{Binding CaiDat.SoDienThoaiChuNha, UpdateSourceTrigger=PropertyChanged}"
+                                         Style="{StaticResource TxtBox}" Margin="0,0,0,12"/>
+
+                                <Separator Margin="0,8"/>
+                                <TextBlock Text="💡 Giá điện (đ/kWh)" Style="{StaticResource Lbl}"/>
+                                <TextBox Text="{Binding CaiDat.GiaDienKWh, UpdateSourceTrigger=PropertyChanged}"
+                                         Style="{StaticResource TxtBox}" Margin="0,0,0,12"/>
+
+                                <TextBlock Text="💧 Giá nước (đ/m³)" Style="{StaticResource Lbl}"/>
+                                <TextBox Text="{Binding CaiDat.GiaNuocM3, UpdateSourceTrigger=PropertyChanged}"
+                                         Style="{StaticResource TxtBox}" Margin="0,0,0,12"/>
+
+                                <TextBlock Text="🔧 Phí dịch vụ chung (đ/tháng)" Style="{StaticResource Lbl}"/>
+                                <TextBox Text="{Binding CaiDat.PhiDichVuChung, UpdateSourceTrigger=PropertyChanged}"
+                                         Style="{StaticResource TxtBox}" Margin="0,0,0,20"/>
+
+                                <Button Content="💾 Lưu cài đặt"
+                                        Command="{Binding LenhLuuCaiDat}"
+                                        Style="{StaticResource BtnPrimary}"
+                                        HorizontalAlignment="Left" Width="160"/>
+                            </StackPanel>
+                        </Border>
+                    </TabItem>
+
+                    <!-- Tab 2: Quản lý tài khoản -->
+                    <TabItem Header="👤 Tài khoản người dùng">
+                        <Border Style="{StaticResource Card}" Margin="8">
+                            <DockPanel>
+                                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,12">
+                                    <Button Content="+ Thêm tài khoản" Command="{Binding LenhThemNguoiDung}"
+                                            Style="{StaticResource BtnPrimary}" Margin="0,0,8,0"/>
+                                    <Button Content="🔑 Đặt lại mật khẩu"
+                                            Command="{Binding LenhDatLaiMatKhau}"
+                                            Style="{StaticResource BtnSecondary}" Margin="0,0,8,0"/>
+                                    <Button Content="🔄 Đổi trạng thái"
+                                            Command="{Binding LenhDoi}"
+                                            Style="{StaticResource BtnSecondary}"/>
+                                </StackPanel>
+                                <DataGrid DockPanel.Dock="Top"
+                                          ItemsSource="{Binding DanhSachNguoiDung}"
+                                          SelectedItem="{Binding NguoiDungChon}"
+                                          Style="{StaticResource DGrid}"
+                                          ColumnHeaderStyle="{StaticResource DGridColHeader}" Height="300">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Tên đăng nhập" Binding="{Binding TenDangNhap}" Width="130"/>
+                                        <DataGridTextColumn Header="Họ tên"         Binding="{Binding HoTen}"      Width="*"/>
+                                        <DataGridTextColumn Header="Vai trò"        Binding="{Binding TenVaiTro}"  Width="100"/>
+                                        <DataGridTextColumn Header="SĐT"            Binding="{Binding SoDienThoai}" Width="110"/>
+                                        <DataGridCheckBoxColumn Header="Hoạt động"  Binding="{Binding IsActive}"   Width="90"/>
+                                        <DataGridTextColumn Header="Đăng nhập cuối" Binding="{Binding LanDangNhapCuoi, StringFormat='dd/MM/yyyy'}" Width="130"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </DockPanel>
+                        </Border>
+                    </TabItem>
+                </TabControl>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

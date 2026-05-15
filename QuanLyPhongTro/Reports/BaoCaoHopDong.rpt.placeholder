@@ -1,0 +1,11 @@
+<!-- 
+    PLACEHOLDER - TV3 cần tạo file Crystal Report thực tế (.rpt) bằng Visual Studio
+    
+    BaoCaoHopDong.rpt: Báo cáo tổng hợp hợp đồng thuê
+    - Danh sách hợp đồng đang hiệu lực
+    - Hợp đồng sắp hết hạn (trong 30 ngày)
+    - Hợp đồng đã thanh lý
+    - Thống kê theo phòng, theo tháng
+
+    Xem hướng dẫn chi tiết trong file HUONG_DAN_CRYSTAL_REPORT.md
+-->

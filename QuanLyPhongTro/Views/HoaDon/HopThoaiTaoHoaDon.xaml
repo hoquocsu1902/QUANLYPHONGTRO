@@ -1,0 +1,145 @@
+<Window x:Class="QuanLyPhongTro.Views.HoaDon.HopThoaiTaoHoaDon"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{Binding TieuDe}" Width="540" Height="600"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+    <Window.Resources>
+        <ResourceDictionary Source="/Resources/Styles.xaml"/>
+    </Window.Resources>
+    <DockPanel Margin="20">
+
+        <!-- Nút -->
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal"
+                    HorizontalAlignment="Right" Margin="0,14,0,0">
+            <Button Content="Hủy"    Command="{Binding LenhHuy}"
+                    Style="{StaticResource BtnSecondary}" Width="80" Margin="0,0,8,0"/>
+            <Button Content="💾 Lưu" Command="{Binding LenhLuu}"
+                    Style="{StaticResource BtnPrimary}"   Width="80"/>
+        </StackPanel>
+
+        <!-- Preview tổng tiền (BUG-11 fix: bind vào VM wrapper) -->
+        <Border DockPanel.Dock="Bottom" Background="#E3F2FD"
+                CornerRadius="6" Padding="14,10" Margin="0,10,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="💡 Tiền điện (ước tính)"
+                               FontSize="11" Foreground="{StaticResource TextSecondBrush}"/>
+                    <TextBlock Text="{Binding PreviewTienDien, Converter={StaticResource TienVND}}"
+                               FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" FontSize="13"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1">
+                    <TextBlock Text="💧 Tiền nước (ước tính)"
+                               FontSize="11" Foreground="{StaticResource TextSecondBrush}"/>
+                    <TextBlock Text="{Binding PreviewTienNuoc, Converter={StaticResource TienVND}}"
+                               FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" FontSize="13"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2" HorizontalAlignment="Right">
+                    <TextBlock Text="TỔNG CỘNG" FontSize="11"
+                               Foreground="{StaticResource TextSecondBrush}"/>
+                    <TextBlock Text="{Binding PreviewTongTien, Converter={StaticResource TienVND}}"
+                               FontSize="18" FontWeight="Bold"
+                               Foreground="{StaticResource DangerBrush}"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+
+                <!-- Chọn phòng -->
+                <TextBlock Text="Phòng *" Style="{StaticResource Lbl}"/>
+                <ComboBox ItemsSource="{Binding DanhSachPhongDangThue}"
+                          SelectedItem="{Binding PhongDangChon}"
+                          DisplayMemberPath="HienThiPhong"
+                          Style="{StaticResource CmbBox}" Margin="0,0,0,12"/>
+
+                <!-- Tháng / Năm -->
+                <Grid Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="8"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Tháng *" Style="{StaticResource Lbl}"/>
+                        <TextBox Text="{Binding HoaDon.Thang, UpdateSourceTrigger=PropertyChanged}"
+                                 Style="{StaticResource TxtBox}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Năm *" Style="{StaticResource Lbl}"/>
+                        <TextBox Text="{Binding HoaDon.Nam, UpdateSourceTrigger=PropertyChanged}"
+                                 Style="{StaticResource TxtBox}"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Tiền phòng — bind vào VM wrapper -->
+                <TextBlock Text="Tiền phòng (đ) *" Style="{StaticResource Lbl}"/>
+                <TextBox Text="{Binding TienPhong, UpdateSourceTrigger=PropertyChanged}"
+                         Style="{StaticResource TxtBox}" Margin="0,0,0,12"/>
+
+                <!-- Chỉ số điện — bind vào VM wrapper để preview update real-time -->
+                <Grid Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="8"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Chỉ số điện ĐẦU (kWh)" Style="{StaticResource Lbl}"/>
+                        <TextBox Text="{Binding ChiSoDienDau, UpdateSourceTrigger=PropertyChanged}"
+                                 Style="{StaticResource TxtBox}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Chỉ số điện CUỐI (kWh)" Style="{StaticResource Lbl}"/>
+                        <TextBox Text="{Binding ChiSoDienCuoi, UpdateSourceTrigger=PropertyChanged}"
+                                 Style="{StaticResource TxtBox}"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Chỉ số nước -->
+                <Grid Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="8"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Chỉ số nước ĐẦU (m³)" Style="{StaticResource Lbl}"/>
+                        <TextBox Text="{Binding ChiSoNuocDau, UpdateSourceTrigger=PropertyChanged}"
+                                 Style="{StaticResource TxtBox}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Chỉ số nước CUỐI (m³)" Style="{StaticResource Lbl}"/>
+                        <TextBox Text="{Binding ChiSoNuocCuoi, UpdateSourceTrigger=PropertyChanged}"
+                                 Style="{StaticResource TxtBox}"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Phí DV + Ghi chú -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="8"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Phí dịch vụ khác (đ)" Style="{StaticResource Lbl}"/>
+                        <TextBox Text="{Binding TienDichVuKhac, UpdateSourceTrigger=PropertyChanged}"
+                                 Style="{StaticResource TxtBox}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Ghi chú" Style="{StaticResource Lbl}"/>
+                        <TextBox Text="{Binding HoaDon.GhiChu, UpdateSourceTrigger=PropertyChanged}"
+                                 Style="{StaticResource TxtBox}"/>
+                    </StackPanel>
+                </Grid>
+
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

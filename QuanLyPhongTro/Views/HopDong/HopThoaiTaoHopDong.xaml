@@ -1,0 +1,62 @@
+<Window x:Class="QuanLyPhongTro.Views.HopDong.HopThoaiTaoHopDong"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{Binding TieuDe}" Height="480" Width="520"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+    <Window.Resources><ResourceDictionary Source="/Resources/Styles.xaml"/></Window.Resources>
+    <DockPanel Margin="24">
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Content="Hủy"    Command="{Binding LenhHuy}" Style="{StaticResource BtnSecondary}" Width="80" Margin="0,0,8,0"/>
+            <Button Content="💾 Lưu" Command="{Binding LenhLuu}" Style="{StaticResource BtnPrimary}"   Width="80"/>
+        </StackPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/>
+                        <RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Text="Phòng *" Style="{StaticResource Lbl}"/>
+                    <ComboBox  Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,0,12"
+                               ItemsSource="{Binding DanhSachPhong}"
+                               SelectedItem="{Binding PhongChon}"
+                               DisplayMemberPath="HienThiPhong"
+                               Style="{StaticResource CmbBox}"/>
+
+                    <TextBlock Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Text="Khách thuê chính *" Style="{StaticResource Lbl}"/>
+                    <ComboBox  Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,0,12"
+                               ItemsSource="{Binding DanhSachKhach}"
+                               SelectedValuePath="MaKhach"
+                               SelectedValue="{Binding HopDong.MaKhachChinh}"
+                               DisplayMemberPath="HoTen"
+                               Style="{StaticResource CmbBox}"/>
+
+                    <TextBlock Grid.Row="4" Grid.Column="0" Text="Ngày bắt đầu *" Style="{StaticResource Lbl}"/>
+                    <DatePicker Grid.Row="5" Grid.Column="0" Margin="0,0,8,12"
+                                SelectedDate="{Binding HopDong.NgayBatDau}"/>
+
+                    <TextBlock Grid.Row="4" Grid.Column="1" Text="Ngày kết thúc *" Style="{StaticResource Lbl}"/>
+                    <DatePicker Grid.Row="5" Grid.Column="1" Margin="0,0,0,12"
+                                SelectedDate="{Binding HopDong.NgayKetThuc}"/>
+
+                    <TextBlock Grid.Row="6" Grid.Column="0" Text="Giá thuê (đ)" Style="{StaticResource Lbl}"/>
+                    <TextBox   Grid.Row="7" Grid.Column="0" Margin="0,0,8,12"
+                               Text="{Binding HopDong.GiaThue, UpdateSourceTrigger=PropertyChanged}"
+                               Style="{StaticResource TxtBox}"/>
+
+                    <TextBlock Grid.Row="6" Grid.Column="1" Text="Tiền đặt cọc (đ)" Style="{StaticResource Lbl}"/>
+                    <TextBox   Grid.Row="7" Grid.Column="1" Margin="0,0,0,12"
+                               Text="{Binding HopDong.TienCoc, UpdateSourceTrigger=PropertyChanged}"
+                               Style="{StaticResource TxtBox}"/>
+                </Grid>
+                <!-- Ghi chú nhanh -->
+                <Border Background="#E8F5E9" CornerRadius="4" Padding="10,8">
+                    <TextBlock Text="💡 Khi lưu, phòng sẽ tự động chuyển sang trạng thái Đang thuê."
+                               FontSize="12" Foreground="#388E3C" TextWrapping="Wrap"/>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

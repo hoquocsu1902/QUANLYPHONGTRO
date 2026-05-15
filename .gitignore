@@ -1,0 +1,45 @@
+# Build output
+bin/
+obj/
+Debug/
+Release/
+x64/
+x86/
+ARM/
+ARM64/
+
+# Visual Studio / Rider / VS Code local files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+
+# NuGet
+*.nupkg
+packages/
+project.assets.json
+project.nuget.cache
+
+# Runtime/demo database and generated reports
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+/_BaoCaoXuat/
+Reports/*.rpt
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+
+# Archives and temp files
+*.zip
+*.rar
+*.7z
+*.tmp
+*.log
